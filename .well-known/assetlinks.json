@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.jameelr133.jrcricks",
+    "sha256_cert_fingerprints": ["BD:A9:7A:D6:0B:57:2C:31:1B:F5:04:7B:64:FE:B2:9B:44:54:E5:15:A2:D9:57:BA:85:EE:76:1C:E7:BE:E4:30"]
+  }
+}]
