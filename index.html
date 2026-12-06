@@ -25,6 +25,9 @@ tailwind.config = {
 };
 </script>
 <style>
+html { background: #0b1f30; }
+@keyframes jrpulse { 0%, 100% { transform: scale(1); opacity: .92; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes jrbar { 0% { transform: translateX(-120%); } 100% { transform: translateX(380%); } }
 body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 input, textarea, select { -webkit-user-select: text; user-select: text; }
 body.lt{background:#F2F5F8;color:#0B1F30}
@@ -49,7 +52,11 @@ body.lt [class*="from-navy"] .text-gold{color:#FBBF24}
 </head>
 <body class="bg-slate-100 text-slate-900 font-sans antialiased">
 <div id="net" class="hidden fixed top-2 right-2 z-40 text-xs font-semibold px-2.5 py-1 rounded-full"></div>
-<div id="view" class="mx-auto max-w-2xl min-h-[100dvh]"><div class="p-10 text-center text-slate-400">Loading...</div></div>
+<div id="view" class="mx-auto max-w-2xl min-h-[100dvh]"><div style="position:fixed;inset:0;z-index:5;background:#0b1f30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px">
+<svg width="128" height="128" viewBox="0 0 120 120" style="animation:jrpulse 1.6s ease-in-out infinite" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#ef4444"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M46 24Q64 60 46 96"/><path d="M74 24Q56 60 74 96"/></g></svg>
+<div style="font:800 40px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.5px"><span style="color:#fbbf24">JR</span><span style="color:#fff">Cricks</span></div>
+<div style="width:150px;height:4px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden"><div style="width:40%;height:100%;border-radius:2px;background:#fbbf24;animation:jrbar 1.2s ease-in-out infinite"></div></div>
+</div></div>
 <nav id="nav" class="hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 pb-[env(safe-area-inset-bottom)]"><div class="mx-auto max-w-2xl grid grid-cols-4"></div></nav>
 <div id="sheet" class="hidden fixed inset-0 z-50 bg-black/60 items-end justify-center">
   <div id="sheetBody" class="w-full max-w-md rounded-t-3xl max-h-[92dvh] overflow-y-auto p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"></div>
@@ -99,7 +106,7 @@ function toast(msg, bad) {
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), 2800);
 }
 const fail = e => toast(e.code || e.message || 'Something went wrong', true);
-const APP_VER = '2026.10.34';
+const APP_VER = '2026.10.35';
 document.addEventListener('contextmenu', e => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) e.preventDefault(); });
 const errLog = (() => { try { return JSON.parse(localStorage.getItem('cl_err') || '[]'); } catch (e) { return []; } })();
 const logErr = m => { try { errLog.push(new Date().toISOString().slice(0, 19) + ' ' + String(m).slice(0, 200)); while (errLog.length > 8) errLog.shift(); localStorage.setItem('cl_err', JSON.stringify(errLog)); } catch (e) {} };
